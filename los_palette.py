@@ -26,9 +26,8 @@ def angles_to_unit_vector(heading_angle_degrees, grazing_angle_degrees, left_loo
 
 
 def unit_vector_to_hex(unit_vector):
-    centered_rgb = (unit_vector * 127.5) + 127.5
-    # r, g, b = centered_rgb.round(0).astype(int)
-    r, b, g = centered_rgb.round(0).astype(int)
+    centered_rgb = (unit_vector + 1) * 127.5
+    r, g, b = centered_rgb.round(0).astype(int)
     hex_color = f'#{r:02X}{g:02X}{b:02X}'
     return hex_color
 
